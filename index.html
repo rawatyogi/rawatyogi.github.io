@@ -1,387 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alex Rivera — Software Engineer</title>
-<meta name="description" content="Portfolio of Alex Rivera, software engineer.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- ===================================================================
-  HOW TO EDIT THIS FILE
-  Search for "EDIT:" comments — each marks a spot with placeholder
-  content you should replace with your own. Your name, links, projects,
-  and experience are all placeholders right now.
-=================================================================== -->
+    <title>Yogendra Singh | Senior iOS Engineer</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta name="description"
+        content="Senior iOS Engineer specializing in Swift, SwiftUI, UIKit, AI-powered mobile applications, HealthTech and scalable Apple ecosystem apps.">
 
-<style>
-  :root{
-    --paper:#FAFAF8;
-    --ink:#1B1F27;
-    --navy:#16324F;
-    --slate:#586174;
-    --gold:#A9752E;
-    --line:#DDD8CB;
-    --paper-raised:#F2EFE7;
-    --max:760px;
-  }
+    <meta name="keywords"
+        content="iOS Developer, Swift, SwiftUI, UIKit, MVVM, HealthKit, Firebase, RevenueCat, Mobile Developer">
 
-  *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"IBM Plex Sans", sans-serif;
-    font-size:17px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{
-    font-family:"Source Serif 4", serif;
-    color:var(--navy);
-    margin:0;
-    letter-spacing:-0.01em;
-  }
-  a{ color:var(--navy); text-decoration-color:var(--line); text-underline-offset:3px; }
-  a:hover{ color:var(--gold); }
-  .mono{ font-family:"IBM Plex Mono", monospace; }
+    <meta name="author" content="Yogendra Singh">
 
-  .wrap{ max-width:var(--max); margin:0 auto; padding:0 28px; }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  .eyebrow{
-    font-family:"IBM Plex Mono", monospace;
-    font-size:12.5px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--gold);
-    margin-bottom:10px;
-    display:block;
-  }
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
 
-  header.hero{
-    padding:96px 0 64px;
-    border-bottom:1px solid var(--line);
-  }
-  header.hero h1{
-    font-size:clamp(34px, 6vw, 52px);
-    font-weight:600;
-  }
-  header.hero .role{
-    font-size:19px;
-    color:var(--slate);
-    margin-top:10px;
-  }
-  header.hero .lede{
-    margin-top:26px;
-    max-width:58ch;
-    color:var(--ink);
-    font-size:17px;
-  }
-  .links{
-    margin-top:30px;
-    display:flex;
-    gap:22px;
-    flex-wrap:wrap;
-    font-family:"IBM Plex Mono", monospace;
-    font-size:14px;
-  }
-  .links a{ color:var(--navy); }
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-  section{ padding:60px 0; border-bottom:1px solid var(--line); }
-  section:last-of-type{ border-bottom:none; }
-
-  section h2{
-    font-size:24px;
-    font-weight:600;
-    margin-bottom:28px;
-  }
-
-  /* Skills */
-  .skills-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
-    gap:28px;
-  }
-  .skill-group h3{
-    font-family:"IBM Plex Mono", monospace;
-    font-size:12.5px;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    color:var(--slate);
-    font-weight:500;
-    margin-bottom:12px;
-  }
-  .skill-group ul{ list-style:none; margin:0; padding:0; }
-  .skill-group li{
-    padding:6px 0;
-    border-top:1px solid var(--line);
-    font-size:15.5px;
-  }
-  .skill-group li:first-child{ border-top:none; }
-
-  /* Projects — styled like repo cards */
-  .project{
-    padding:26px 0;
-    border-top:1px solid var(--line);
-  }
-  .project:first-child{ border-top:none; }
-  .project-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    flex-wrap:wrap;
-    gap:8px 20px;
-  }
-  .project-head h3{
-    font-size:19px;
-    font-weight:600;
-  }
-  .project-links{
-    font-family:"IBM Plex Mono", monospace;
-    font-size:13.5px;
-  }
-  .project-links a{ margin-left:14px; }
-  .project-links a:first-child{ margin-left:0; }
-  .project p.desc{
-    margin:10px 0 12px;
-    color:var(--ink);
-    max-width:62ch;
-  }
-  .stack{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-  }
-  .stack span{
-    font-family:"IBM Plex Mono", monospace;
-    font-size:12px;
-    color:var(--navy);
-    background:var(--paper-raised);
-    border:1px solid var(--line);
-    padding:3px 9px;
-    border-radius:3px;
-  }
-
-  /* Experience — changelog style */
-  .entry{
-    display:grid;
-    grid-template-columns:88px 1fr;
-    gap:20px;
-    padding:20px 0;
-    border-top:1px solid var(--line);
-  }
-  .entry:first-child{ border-top:none; }
-  .entry .version{
-    font-family:"IBM Plex Mono", monospace;
-    font-size:14px;
-    color:var(--gold);
-    padding-top:2px;
-  }
-  .entry h3{
-    font-size:17px;
-    font-weight:600;
-    color:var(--ink);
-  }
-  .entry .period{
-    font-family:"IBM Plex Mono", monospace;
-    font-size:12.5px;
-    color:var(--slate);
-    margin-top:2px;
-    display:block;
-  }
-  .entry p{
-    margin:10px 0 0;
-    font-size:15.5px;
-    color:var(--ink);
-    max-width:56ch;
-  }
-
-  /* Contact */
-  .contact p{ max-width:52ch; }
-  .contact .links{ margin-top:22px; }
-
-  footer{
-    padding:40px 0 80px;
-    font-family:"IBM Plex Mono", monospace;
-    font-size:12.5px;
-    color:var(--slate);
-  }
-
-  @media (max-width:560px){
-    header.hero{ padding:64px 0 44px; }
-    .entry{ grid-template-columns:1fr; gap:4px; }
-  }
-
-  a:focus-visible, button:focus-visible{
-    outline:2px solid var(--gold);
-    outline-offset:3px;
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior:auto; }
-  }
-</style>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <!-- EDIT: your name -->
-    <h1>Alex Rivera</h1>
-    <!-- EDIT: your role/title -->
-    <p class="role">Software Engineer — backend systems &amp; developer tooling</p>
-    <!-- EDIT: a short 2-3 sentence intro -->
-    <p class="lede">I build reliable backend systems and the tools engineers use to ship them. Currently focused on distributed systems and developer experience. Based in [Your City].</p>
-    <div class="links">
-      <!-- EDIT: your real links -->
-      <a href="mailto:you@example.com">you@example.com</a>
-      <a href="https://github.com/yourusername" target="_blank" rel="noopener">github.com/yourusername</a>
-      <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">linkedin.com/in/yourusername</a>
-      <a href="/resume.pdf" target="_blank" rel="noopener">résumé (pdf)</a>
-    </div>
-  </div>
+<div class="scroll-progress"></div>
+
+<div class="cursor-glow"></div>
+
+<header>
+
+<nav class="navbar">
+
+<div class="logo">
+
+<span>YS</span>
+
+</div>
+
+<ul class="nav-links">
+
+<li><a href="#home">Home</a></li>
+
+<li><a href="#about">About</a></li>
+
+<li><a href="#skills">Skills</a></li>
+
+<li><a href="#experience">Experience</a></li>
+
+<li><a href="#projects">Projects</a></li>
+
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+<div class="mobile-menu">
+
+<i class="fa-solid fa-bars"></i>
+
+</div>
+
+</nav>
+
 </header>
 
-<section id="skills">
-  <div class="wrap">
-    <span class="eyebrow">Stack</span>
-    <h2>Skills</h2>
-    <div class="skills-grid">
-      <!-- EDIT: group your real skills -->
-      <div class="skill-group">
-        <h3>Languages</h3>
-        <ul>
-          <li>TypeScript / JavaScript</li>
-          <li>Python</li>
-          <li>Go</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>Backend</h3>
-        <ul>
-          <li>Node.js / Express</li>
-          <li>PostgreSQL</li>
-          <li>Redis</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h3>Infra</h3>
-        <ul>
-          <li>Docker</li>
-          <li>AWS</li>
-          <li>GitHub Actions</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+
+
+<!-- ================= HERO ================= -->
+
+<section id="home" class="hero">
+
+<div class="hero-bg">
+
+<div class="gradient-circle one"></div>
+
+<div class="gradient-circle two"></div>
+
+<div class="gradient-circle three"></div>
+
+</div>
+
+<div class="container hero-container">
+
+<div class="hero-left">
+
+<p class="hero-tag">
+
+👋 Hello, I'm
+
+</p>
+
+<h1>
+
+Yogendra Singh
+
+</h1>
+
+<h2>
+
+Senior iOS Engineer
+
+</h2>
+
+<h3>
+
+Swift • SwiftUI • UIKit • MVVM
+
+</h3>
+
+<p class="hero-description">
+
+I build high-performance, scalable and production-ready iOS applications
+across HealthTech, AI, Healthcare, Sports and Education domains.
+
+Passionate about crafting elegant user experiences while solving complex
+engineering problems with modern Apple technologies.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="#projects" class="btn primary">
+
+View Projects
+
+</a>
+
+<a href="assets/resume.pdf"
+
+download
+
+class="btn secondary">
+
+Download Resume
+
+</a>
+
+</div>
+
+<div class="social-links">
+
+<a href="mailto:yogendra.rawat1873@gmail.com">
+
+<i class="fa-solid fa-envelope"></i>
+
+</a>
+
+<a href="https://linkedin.com/in/yogendra"
+
+target="_blank">
+
+<i class="fab fa-linkedin"></i>
+
+</a>
+
+<a href="https://github.com/">
+
+<i class="fab fa-github"></i>
+
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="profile-card">
+
+<div class="profile-image">
+
+<img src="assets/profile.jpg"
+
+alt="Yogendra Singh">
+
+</div>
+
+<div class="profile-details">
+
+<h3>Senior iOS Engineer</h3>
+
+<p>
+
+Building delightful mobile experiences with Apple's ecosystem.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="stats-section">
+
+<div class="stat-card">
+
+<h2 data-target="4">0</h2>
+
+<p>Years Experience</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 data-target="10">0</h2>
+
+<p>Apps Delivered</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 data-target="6000">0</h2>
+
+<p>Users Served</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 data-target="85">0</h2>
+
+<p>% Crash Reduction</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 data-target="70">0</h2>
+
+<p>% API Optimization</p>
+
+</div>
+
+</div>
+
 </section>
 
-<section id="projects">
-  <div class="wrap">
-    <span class="eyebrow">Selected work</span>
-    <h2>Projects</h2>
-
-    <!-- EDIT: replace with your real projects. Duplicate the .project block for more. -->
-    <div class="project">
-      <div class="project-head">
-        <h3>Project One</h3>
-        <div class="project-links">
-          <a href="#" target="_blank" rel="noopener">code</a>
-          <a href="#" target="_blank" rel="noopener">live</a>
-        </div>
-      </div>
-      <p class="desc">One or two sentences on what it does and the problem it solves. Mention the interesting technical decision, not just the feature list.</p>
-      <div class="stack">
-        <span>TypeScript</span><span>Postgres</span><span>Docker</span>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
-        <h3>Project Two</h3>
-        <div class="project-links">
-          <a href="#" target="_blank" rel="noopener">code</a>
-          <a href="#" target="_blank" rel="noopener">live</a>
-        </div>
-      </div>
-      <p class="desc">Same pattern — what it is, who it's for, and the one technical detail worth knowing.</p>
-      <div class="stack">
-        <span>Python</span><span>FastAPI</span><span>Redis</span>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
-        <h3>Project Three</h3>
-        <div class="project-links">
-          <a href="#" target="_blank" rel="noopener">code</a>
-        </div>
-      </div>
-      <p class="desc">A third project. Delete this block if you only have two, or duplicate it if you have more.</p>
-      <div class="stack">
-        <span>Go</span><span>gRPC</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <span class="eyebrow">Career</span>
-    <h2>Experience</h2>
-
-    <!-- EDIT: replace with your real roles, most recent first -->
-    <div class="entry">
-      <span class="version mono">v3.0.0</span>
-      <div>
-        <h3>Senior Software Engineer, Company Name</h3>
-        <span class="period">2023 — Present</span>
-        <p>What you own and the impact you've had. One or two concrete lines beat a paragraph of duties.</p>
-      </div>
-    </div>
-
-    <div class="entry">
-      <span class="version mono">v2.0.0</span>
-      <div>
-        <h3>Software Engineer, Previous Company</h3>
-        <span class="period">2021 — 2023</span>
-        <p>Same pattern: role, scope, one measurable outcome if you have one.</p>
-      </div>
-    </div>
-
-    <div class="entry">
-      <span class="version mono">v1.0.0</span>
-      <div>
-        <h3>Junior Engineer, First Company</h3>
-        <span class="period">2019 — 2021</span>
-        <p>Where you started and what you learned.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap">
-    <span class="eyebrow">Get in touch</span>
-    <h2>Contact</h2>
-    <p>Open to new opportunities and interesting problems. The fastest way to reach me is email.</p>
-    <div class="links">
-      <a href="mailto:you@example.com">you@example.com</a>
-      <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <!-- EDIT: keep or change the footer text -->
-    <p>Built by hand. Last updated 2026.</p>
-  </div>
-</footer>
-
-</body>
-</html>
+<!-- ================= ABOUT SECTION STARTS HERE ================= -->
