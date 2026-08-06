@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yogendra Singh — iOS Developer</title>
 <meta name="description" content="Portfolio of Yogendra Singh, iOS Developer specializing in Swift, SwiftUI, UIKit and MVVM.">
+<meta name="color-scheme" content="light dark">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,22 +14,40 @@
 </head>
 <body>
 
+<!-- Ambient background: dot grid + drifting color blobs, reused site-wide -->
+<div class="bg-layer" aria-hidden="true">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+</div>
+
+<div class="progress"><div class="bar"></div></div>
+
 <nav class="topnav">
   <div class="wrap">
     <span class="brand">yogendra singh — ios</span>
-    <button class="navtoggle" aria-label="Toggle menu">menu</button>
-    <div class="navlinks">
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
+    <div class="navright">
+      <div class="navlinks">
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <!-- Theme toggle: click to switch light/dark, preference is remembered -->
+      <button class="theme-switch" aria-label="Toggle dark mode" aria-pressed="false">
+        <span class="knob"></span>
+      </button>
+      <button class="navtoggle" aria-label="Toggle menu">menu</button>
     </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
+    <div class="eyebrow-line">
+      <span class="dot"></span>
+      <span class="eyebrow" style="margin:0;">Available for new roles</span>
+    </div>
     <h1>Yogendra Singh</h1>
     <p class="role">iOS Developer — Swift · SwiftUI · UIKit · MVVM</p>
     <p class="lede">4+ years building scalable, production-grade iOS apps across health-tech, AI, education, sports and healthcare. Delivered 10+ shipped applications, improved app stability by up to 85%, and optimized critical APIs by roughly 70% — for products serving 6,000+ users.</p>
@@ -57,7 +76,7 @@
   <div class="wrap">
     <span class="eyebrow">Stack</span>
     <h2>Technical skills</h2>
-    <div class="skills-grid">
+    <div class="skills-grid stagger">
       <div class="skill-group">
         <h3>Languages / UI</h3>
         <ul>
@@ -116,61 +135,99 @@
     <span class="eyebrow">Selected work</span>
     <h2>Projects</h2>
 
-    <div class="project">
-      <div class="project-head">
-        <h3>Cal360: AI Calorie Counter</h3>
-        <div class="project-meta">Techugo · 2026</div>
+    <!-- EDIT: swap images/project-cal360.svg for a real screenshot (keep the filename or update the src),
+         and swap the # hrefs below for your real App Store / GitHub / case-study links. -->
+    <div class="project" style="--accent:#2F8F6E">
+      <div class="shot-wrap">
+        <div class="accent-bar"></div>
+        <img src="images/project-cal360.svg" alt="Cal360 app screen mockup" loading="lazy">
       </div>
-      <p class="desc">Production iOS architecture built with SwiftUI, MVVM and REST APIs for an AI-driven nutrition tracking app.</p>
-      <ul class="bullets">
-        <li>Integrated RevenueCat and Superwall for subscriptions, entitlements, paywalls, plus Segment analytics.</li>
-        <li>Built food logging via photo capture, barcode scanning, nutrition-label scanning and voice search.</li>
-        <li>Added goal tracking for calories, nutrients, weight and BMI, with weekly progress and meal plans.</li>
-        <li>Optimized the AI scan API from 45s to 12–15s — about a 70% improvement.</li>
-      </ul>
-      <div class="stack"><span>SwiftUI</span><span>MVVM</span><span>RevenueCat</span><span>Superwall</span><span>Segment</span></div>
+      <div>
+        <div class="project-head">
+          <h3>Cal360: AI Calorie Counter</h3>
+          <div class="project-meta">Techugo · 2026</div>
+        </div>
+        <div class="project-links">
+          <a href="#" target="_blank" rel="noopener">App Store</a>
+          <a href="#" target="_blank" rel="noopener">Case study</a>
+        </div>
+        <p class="desc">Production iOS architecture built with SwiftUI, MVVM and REST APIs for an AI-driven nutrition tracking app.</p>
+        <ul class="bullets">
+          <li>Integrated RevenueCat and Superwall for subscriptions, entitlements, paywalls, plus Segment analytics.</li>
+          <li>Built food logging via photo capture, barcode scanning, nutrition-label scanning and voice search.</li>
+          <li>Optimized the AI scan API from 45s to 12–15s — about a 70% improvement.</li>
+        </ul>
+        <div class="stack"><span>SwiftUI</span><span>MVVM</span><span>RevenueCat</span><span>Superwall</span><span>Segment</span></div>
+      </div>
     </div>
 
-    <div class="project">
-      <div class="project-head">
-        <h3>Storytime AI</h3>
-        <div class="project-meta">Techugo · 2023 – 2025</div>
+    <div class="project" style="--accent:#D98A3D">
+      <div class="shot-wrap">
+        <div class="accent-bar"></div>
+        <img src="images/project-storytime.svg" alt="Storytime AI app screen mockup" loading="lazy">
       </div>
-      <p class="desc">Children's book and video platform serving 6,000+ users. Led iOS development end to end using Swift, UIKit and MVVM.</p>
-      <ul class="bullets">
-        <li>Implemented social auth, in-app purchases and Superwall paywalls for premium features.</li>
-        <li>Integrated deep linking, Firebase and Amplitude analytics, plus AirPlay and Google Cast for video.</li>
-        <li>Maintained 98–100% crash-free sessions; added offline support for faster initial load.</li>
-        <li>Used DispatchGroup to run dashboard API requests concurrently, improving load performance.</li>
-      </ul>
-      <div class="stack"><span>Swift</span><span>UIKit</span><span>Firebase</span><span>Amplitude</span><span>AirPlay</span></div>
+      <div>
+        <div class="project-head">
+          <h3>Storytime AI</h3>
+          <div class="project-meta">Techugo · 2023 – 2025</div>
+        </div>
+        <div class="project-links">
+          <a href="#" target="_blank" rel="noopener">App Store</a>
+          <a href="#" target="_blank" rel="noopener">Case study</a>
+        </div>
+        <p class="desc">Children's book and video platform serving 6,000+ users. Led iOS development end to end using Swift, UIKit and MVVM.</p>
+        <ul class="bullets">
+          <li>Implemented social auth, in-app purchases and Superwall paywalls for premium features.</li>
+          <li>Integrated deep linking, Firebase and Amplitude analytics, plus AirPlay and Google Cast for video.</li>
+          <li>Maintained 98–100% crash-free sessions; added offline support for faster initial load.</li>
+        </ul>
+        <div class="stack"><span>Swift</span><span>UIKit</span><span>Firebase</span><span>Amplitude</span><span>AirPlay</span></div>
+      </div>
     </div>
 
-    <div class="project">
-      <div class="project-head">
-        <h3>Remnant Tribe</h3>
-        <div class="project-meta">MobileCoderz · 2021 – 2023</div>
+    <div class="project" style="--accent:#7C5CBF">
+      <div class="shot-wrap">
+        <div class="accent-bar"></div>
+        <img src="images/project-remnant.svg" alt="Remnant Tribe app screen mockup" loading="lazy">
       </div>
-      <p class="desc">Social application for prayer communities with posts, connections, events and chat.</p>
-      <ul class="bullets">
-        <li>Built real-time individual and group chat using Socket.IO, with Realm for local data and SSL pinning.</li>
-        <li>Designed accessibility-focused UI including a calendar, emotion meter, timers and daily/weekly activities.</li>
-      </ul>
-      <div class="stack"><span>Socket.IO</span><span>Realm</span><span>SSL Pinning</span></div>
+      <div>
+        <div class="project-head">
+          <h3>Remnant Tribe</h3>
+          <div class="project-meta">MobileCoderz · 2021 – 2023</div>
+        </div>
+        <div class="project-links">
+          <a href="#" target="_blank" rel="noopener">App Store</a>
+          <a href="#" target="_blank" rel="noopener">Code</a>
+        </div>
+        <p class="desc">Social application for prayer communities with posts, connections, events and chat.</p>
+        <ul class="bullets">
+          <li>Built real-time individual and group chat using Socket.IO, with Realm for local data and SSL pinning.</li>
+          <li>Designed accessibility-focused UI including a calendar, emotion meter, timers and daily/weekly activities.</li>
+        </ul>
+        <div class="stack"><span>Socket.IO</span><span>Realm</span><span>SSL Pinning</span></div>
+      </div>
     </div>
 
-    <div class="project">
-      <div class="project-head">
-        <h3>Open Master Games Abu Dhabi &amp; RLDatix</h3>
-        <div class="project-meta">Quytech · 2025 – 2026</div>
+    <div class="project" style="--accent:#3E7CB1">
+      <div class="shot-wrap">
+        <div class="accent-bar"></div>
+        <img src="images/project-quytech.svg" alt="Open Master Games and RLDatix app screen mockup" loading="lazy">
       </div>
-      <p class="desc">Sports event-management app plus a healthcare application for hospital/patient coordination.</p>
-      <ul class="bullets">
-        <li>Built schedules, communities and user-activity features; onboarding via Google, Apple and Facebook.</li>
-        <li>Reduced app crashes by 85% for a smoother experience.</li>
-        <li>Implemented AD/ADFS auth and a dynamic, server-driven UI across 80% of patient app screens.</li>
-      </ul>
-      <div class="stack"><span>Swift</span><span>AD/ADFS</span><span>Server-driven UI</span></div>
+      <div>
+        <div class="project-head">
+          <h3>Open Master Games Abu Dhabi &amp; RLDatix</h3>
+          <div class="project-meta">Quytech · 2025 – 2026</div>
+        </div>
+        <div class="project-links">
+          <a href="#" target="_blank" rel="noopener">Case study</a>
+        </div>
+        <p class="desc">Sports event-management app plus a healthcare application for hospital/patient coordination.</p>
+        <ul class="bullets">
+          <li>Built schedules, communities and user-activity features; onboarding via Google, Apple and Facebook.</li>
+          <li>Reduced app crashes by 85%; implemented AD/ADFS auth and a server-driven UI across 80% of screens.</li>
+        </ul>
+        <div class="stack"><span>Swift</span><span>AD/ADFS</span><span>Server-driven UI</span></div>
+      </div>
     </div>
   </div>
 </section>
