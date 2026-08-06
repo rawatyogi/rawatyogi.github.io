@@ -1,248 +1,634 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yogendra Singh — iOS Developer</title>
+<meta name="description" content="Portfolio of Yogendra Singh, iOS Developer specializing in Swift, SwiftUI, UIKit and MVVM.">
 
-    <title>Yogendra Singh | Senior iOS Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <meta name="description"
-        content="Senior iOS Engineer specializing in Swift, SwiftUI, UIKit, AI-powered mobile applications, HealthTech and scalable Apple ecosystem apps.">
+<style>
+  :root{
+    --paper:#FAFAF8;
+    --ink:#1B1F27;
+    --navy:#16324F;
+    --navy-soft:#22456B;
+    --slate:#586174;
+    --gold:#A9752E;
+    --line:#DDD8CB;
+    --paper-raised:#F2EFE7;
+    --max:820px;
+  }
 
-    <meta name="keywords"
-        content="iOS Developer, Swift, SwiftUI, UIKit, MVVM, HealthKit, Firebase, RevenueCat, Mobile Developer">
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans", sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:"Source Serif 4", serif;
+    color:var(--navy);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{ color:var(--navy); text-decoration-color:var(--line); text-underline-offset:3px; transition:color .25s ease; }
+  a:hover{ color:var(--gold); }
+  .mono{ font-family:"IBM Plex Mono", monospace; }
 
-    <meta name="author" content="Yogendra Singh">
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 28px; }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  /* Nav */
+  nav.topnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,250,248,0.82);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.topnav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:14px; padding-bottom:14px;
+  }
+  nav.topnav .brand{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:14px; font-weight:500; color:var(--navy);
+  }
+  nav.topnav .navlinks{
+    display:flex; gap:26px;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:13px;
+  }
+  nav.topnav .navlinks a{
+    color:var(--slate);
+    text-decoration:none;
+    position:relative;
+    padding-bottom:2px;
+  }
+  nav.topnav .navlinks a::after{
+    content:"";
+    position:absolute; left:0; bottom:-3px;
+    width:0; height:1px; background:var(--gold);
+    transition:width .3s ease;
+  }
+  nav.topnav .navlinks a:hover{ color:var(--navy); }
+  nav.topnav .navlinks a:hover::after{ width:100%; }
+  @media (max-width:620px){ nav.topnav .navlinks{ display:none; } }
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
-        rel="stylesheet">
+  /* Hero */
+  header.hero{
+    position:relative;
+    padding:100px 0 70px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;
+    top:-160px; right:-160px;
+    width:420px; height:420px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(22,50,79,0.08) 0%, rgba(22,50,79,0) 70%);
+    animation:drift 14s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(-24px, 20px) scale(1.06); }
+  }
+  header.hero h1{
+    font-size:clamp(34px, 6vw, 54px);
+    font-weight:600;
+  }
+  header.hero .role{
+    font-size:19px;
+    color:var(--slate);
+    margin-top:10px;
+  }
+  header.hero .lede{
+    margin-top:26px;
+    max-width:62ch;
+    color:var(--ink);
+    font-size:17px;
+  }
+  .links{
+    margin-top:30px;
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:14px;
+  }
+  .links a{ color:var(--navy); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px; }
+  .links a:hover{ border-color:var(--gold); }
 
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  section{ padding:64px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
 
-    <link rel="stylesheet" href="style.css">
+  section h2{
+    font-size:24px;
+    font-weight:600;
+    margin-bottom:28px;
+  }
+
+  .eyebrow{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:10px;
+    display:block;
+  }
+
+  /* Reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* Highlights strip */
+  .highlights{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+    gap:0;
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .highlights .stat{
+    padding:22px 20px;
+    border-left:1px solid var(--line);
+    background:var(--paper);
+    transition:background .3s ease;
+  }
+  .highlights .stat:first-child{ border-left:none; }
+  .highlights .stat:hover{ background:var(--paper-raised); }
+  .highlights .stat .num{
+    font-family:"Source Serif 4", serif;
+    font-size:28px;
+    font-weight:700;
+    color:var(--navy);
+  }
+  .highlights .stat .lbl{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11.5px;
+    color:var(--slate);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin-top:6px;
+  }
+  @media (max-width:620px){
+    .highlights{ grid-template-columns:1fr 1fr; }
+    .highlights .stat:nth-child(2n+1){ border-left:none; }
+  }
+
+  /* Skills */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(210px,1fr));
+    gap:28px;
+  }
+  .skill-group h3{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--slate);
+    font-weight:500;
+    margin-bottom:12px;
+  }
+  .skill-group ul{ list-style:none; margin:0; padding:0; }
+  .skill-group li{
+    padding:6px 0;
+    border-top:1px solid var(--line);
+    font-size:15px;
+    transition:padding-left .25s ease, color .25s ease;
+  }
+  .skill-group li:first-child{ border-top:none; }
+  .skill-group li:hover{ padding-left:6px; color:var(--navy); }
+
+  /* Projects */
+  .project{
+    padding:28px 0;
+    border-top:1px solid var(--line);
+    transition:transform .3s ease;
+  }
+  .project:first-child{ border-top:none; }
+  .project:hover{ transform:translateX(4px); }
+  .project-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:8px 20px;
+  }
+  .project-head h3{
+    font-size:19px;
+    font-weight:600;
+  }
+  .project-meta{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12.5px;
+    color:var(--slate);
+  }
+  .project p.desc{
+    margin:10px 0 12px;
+    color:var(--ink);
+    max-width:64ch;
+  }
+  .project ul.bullets{
+    margin:0 0 12px;
+    padding-left:18px;
+    max-width:64ch;
+  }
+  .project ul.bullets li{ margin-bottom:5px; font-size:15.5px; }
+  .stack{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .stack span{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12px;
+    color:var(--navy);
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    padding:3px 9px;
+    border-radius:3px;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .project:hover .stack span{ border-color:var(--gold); }
+
+  /* Experience — changelog style */
+  .entry{
+    display:grid;
+    grid-template-columns:96px 1fr;
+    gap:20px;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .entry:first-child{ border-top:none; }
+  .entry .version{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:14px;
+    color:var(--gold);
+    padding-top:2px;
+  }
+  .entry h3{
+    font-size:17px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .entry .company{ color:var(--navy); }
+  .entry .period{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12.5px;
+    color:var(--slate);
+    margin-top:2px;
+    display:block;
+  }
+  .entry .proj-tag{
+    display:inline-block;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:11.5px;
+    color:var(--navy);
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    padding:2px 8px;
+    border-radius:3px;
+    margin:10px 0 4px;
+  }
+  .entry ul{
+    margin:6px 0 0;
+    padding-left:18px;
+    max-width:58ch;
+  }
+  .entry ul li{ font-size:15px; margin-bottom:4px; }
+
+  /* Education */
+  .edu{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px;
+  }
+  .edu h3{ font-size:17px; font-weight:600; }
+  .edu .period{ font-family:"IBM Plex Mono", monospace; font-size:12.5px; color:var(--slate); }
+
+  /* Contact */
+  .contact p{ max-width:52ch; }
+  .contact .links{ margin-top:22px; }
+  .cta{
+    display:inline-block;
+    margin-top:28px;
+    padding:12px 22px;
+    background:var(--navy);
+    color:var(--paper);
+    text-decoration:none;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:13.5px;
+    border-radius:4px;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .cta:hover{ background:var(--navy-soft); color:var(--paper); transform:translateY(-2px); }
+
+  footer{
+    padding:40px 0 80px;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:12.5px;
+    color:var(--slate);
+  }
+
+  @media (max-width:560px){
+    header.hero{ padding:70px 0 46px; }
+    .entry{ grid-template-columns:1fr; gap:4px; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    header.hero::before{ animation:none; }
+    .project, .project:hover, .cta, .cta:hover{ transition:none; transform:none; }
+  }
+</style>
 </head>
-
 <body>
 
-<div class="scroll-progress"></div>
-
-<div class="cursor-glow"></div>
-
-<header>
-
-<nav class="navbar">
-
-<div class="logo">
-
-<span>YS</span>
-
-</div>
-
-<ul class="nav-links">
-
-<li><a href="#home">Home</a></li>
-
-<li><a href="#about">About</a></li>
-
-<li><a href="#skills">Skills</a></li>
-
-<li><a href="#experience">Experience</a></li>
-
-<li><a href="#projects">Projects</a></li>
-
-<li><a href="#contact">Contact</a></li>
-
-</ul>
-
-<div class="mobile-menu">
-
-<i class="fa-solid fa-bars"></i>
-
-</div>
-
+<nav class="topnav">
+  <div class="wrap">
+    <span class="brand">yogendra singh — ios</span>
+    <div class="navlinks">
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
 </nav>
 
+<header class="hero">
+  <div class="wrap">
+    <h1>Yogendra Singh</h1>
+    <p class="role">iOS Developer — Swift · SwiftUI · UIKit · MVVM</p>
+    <p class="lede">4+ years building scalable, production-grade iOS apps across health-tech, AI, education, sports and healthcare. Delivered 10+ shipped applications, improved app stability by up to 85%, and optimized critical APIs by roughly 70% — for products serving 6,000+ users.</p>
+    <div class="links">
+      <a href="mailto:yogendra.rawat1873@gmail.com">yogendra.rawat1873@gmail.com</a>
+      <a href="tel:+918218623114">+91 82186 23114</a>
+      <a href="https://linkedin.com/in/yogendra" target="_blank" rel="noopener">linkedin.com/in/yogendra</a>
+    </div>
+  </div>
 </header>
 
-
-
-<!-- ================= HERO ================= -->
-
-<section id="home" class="hero">
-
-<div class="hero-bg">
-
-<div class="gradient-circle one"></div>
-
-<div class="gradient-circle two"></div>
-
-<div class="gradient-circle three"></div>
-
-</div>
-
-<div class="container hero-container">
-
-<div class="hero-left">
-
-<p class="hero-tag">
-
-👋 Hello, I'm
-
-</p>
-
-<h1>
-
-Yogendra Singh
-
-</h1>
-
-<h2>
-
-Senior iOS Engineer
-
-</h2>
-
-<h3>
-
-Swift • SwiftUI • UIKit • MVVM
-
-</h3>
-
-<p class="hero-description">
-
-I build high-performance, scalable and production-ready iOS applications
-across HealthTech, AI, Healthcare, Sports and Education domains.
-
-Passionate about crafting elegant user experiences while solving complex
-engineering problems with modern Apple technologies.
-
-</p>
-
-<div class="hero-buttons">
-
-<a href="#projects" class="btn primary">
-
-View Projects
-
-</a>
-
-<a href="assets/resume.pdf"
-
-download
-
-class="btn secondary">
-
-Download Resume
-
-</a>
-
-</div>
-
-<div class="social-links">
-
-<a href="mailto:yogendra.rawat1873@gmail.com">
-
-<i class="fa-solid fa-envelope"></i>
-
-</a>
-
-<a href="https://linkedin.com/in/yogendra"
-
-target="_blank">
-
-<i class="fab fa-linkedin"></i>
-
-</a>
-
-<a href="https://github.com/">
-
-<i class="fab fa-github"></i>
-
-</a>
-
-</div>
-
-</div>
-
-<div class="hero-right">
-
-<div class="profile-card">
-
-<div class="profile-image">
-
-<img src="assets/profile.jpg"
-
-alt="Yogendra Singh">
-
-</div>
-
-<div class="profile-details">
-
-<h3>Senior iOS Engineer</h3>
-
-<p>
-
-Building delightful mobile experiences with Apple's ecosystem.
-
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="stats-section">
-
-<div class="stat-card">
-
-<h2 data-target="4">0</h2>
-
-<p>Years Experience</p>
-
-</div>
-
-<div class="stat-card">
-
-<h2 data-target="10">0</h2>
-
-<p>Apps Delivered</p>
-
-</div>
-
-<div class="stat-card">
-
-<h2 data-target="6000">0</h2>
-
-<p>Users Served</p>
-
-</div>
-
-<div class="stat-card">
-
-<h2 data-target="85">0</h2>
-
-<p>% Crash Reduction</p>
-
-</div>
-
-<div class="stat-card">
-
-<h2 data-target="70">0</h2>
-
-<p>% API Optimization</p>
-
-</div>
-
-</div>
-
+<section id="highlights" class="reveal">
+  <div class="wrap">
+    <span class="eyebrow">At a glance</span>
+    <h2>Engineering highlights</h2>
+    <div class="highlights">
+      <div class="stat"><div class="num">4+ yrs</div><div class="lbl">iOS experience</div></div>
+      <div class="stat"><div class="num">10+</div><div class="lbl">apps shipped</div></div>
+      <div class="stat"><div class="num">85%</div><div class="lbl">stability improvement</div></div>
+      <div class="stat"><div class="num">~70%</div><div class="lbl">API speed-up</div></div>
+    </div>
+  </div>
 </section>
 
-<!-- ================= ABOUT SECTION STARTS HERE ================= -->
+<section id="skills" class="reveal">
+  <div class="wrap">
+    <span class="eyebrow">Stack</span>
+    <h2>Technical skills</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Languages / UI</h3>
+        <ul>
+          <li>Swift, SwiftUI, UIKit</li>
+          <li>Auto Layout</li>
+          <li>React Native</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Architecture</h3>
+        <ul>
+          <li>MVC, MVVM</li>
+          <li>Coordinator pattern</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Apple / Data</h3>
+        <ul>
+          <li>Core Data, Realm</li>
+          <li>StoreKit / In-App Purchase</li>
+          <li>HealthKit</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Networking</h3>
+        <ul>
+          <li>REST APIs</li>
+          <li>Alamofire, URLSession</li>
+          <li>Socket.IO</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>SDKs / Services</h3>
+        <ul>
+          <li>Firebase, RevenueCat, Superwall</li>
+          <li>OneSignal, Segment, Amplitude</li>
+          <li>Google Sign-In, Apple Sign-In</li>
+          <li>Google Maps, Google Cast</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <ul>
+          <li>Xcode, GitHub, Bitbucket</li>
+          <li>App Store Connect, TestFlight</li>
+          <li>Postman, JIRA, Sourcetree</li>
+          <li>CocoaPods, SPM, Azure Pipelines CI/CD</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="wrap">
+    <span class="eyebrow">Selected work</span>
+    <h2>Projects</h2>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>Cal360: AI Calorie Counter</h3>
+        <div class="project-meta">Techugo · 2026</div>
+      </div>
+      <p class="desc">Production iOS architecture built with SwiftUI, MVVM and REST APIs for an AI-driven nutrition tracking app.</p>
+      <ul class="bullets">
+        <li>Integrated RevenueCat and Superwall for subscriptions, entitlements, paywalls, plus Segment analytics.</li>
+        <li>Built food logging via photo capture, barcode scanning, nutrition-label scanning and voice search.</li>
+        <li>Added goal tracking for calories, nutrients, weight and BMI, with weekly progress and meal plans.</li>
+        <li>Optimized the AI scan API from 45s to 12–15s — about a 70% improvement.</li>
+      </ul>
+      <div class="stack"><span>SwiftUI</span><span>MVVM</span><span>RevenueCat</span><span>Superwall</span><span>Segment</span></div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>Storytime AI</h3>
+        <div class="project-meta">Techugo · 2023 – 2025</div>
+      </div>
+      <p class="desc">Children's book and video platform serving 6,000+ users. Led iOS development end to end using Swift, UIKit and MVVM.</p>
+      <ul class="bullets">
+        <li>Implemented social auth, in-app purchases and Superwall paywalls for premium features.</li>
+        <li>Integrated deep linking, Firebase and Amplitude analytics, plus AirPlay and Google Cast for video.</li>
+        <li>Maintained 98–100% crash-free sessions; added offline support for faster initial load.</li>
+        <li>Used DispatchGroup to run dashboard API requests concurrently, improving load performance.</li>
+      </ul>
+      <div class="stack"><span>Swift</span><span>UIKit</span><span>Firebase</span><span>Amplitude</span><span>AirPlay</span></div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>Remnant Tribe</h3>
+        <div class="project-meta">MobileCoderz · 2021 – 2023</div>
+      </div>
+      <p class="desc">Social application for prayer communities with posts, connections, events and chat.</p>
+      <ul class="bullets">
+        <li>Built real-time individual and group chat using Socket.IO, with Realm for local data and SSL pinning.</li>
+        <li>Designed accessibility-focused UI including a calendar, emotion meter, timers and daily/weekly activities.</li>
+      </ul>
+      <div class="stack"><span>Socket.IO</span><span>Realm</span><span>SSL Pinning</span></div>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <h3>Open Master Games Abu Dhabi &amp; RLDatix</h3>
+        <div class="project-meta">Quytech · 2025 – 2026</div>
+      </div>
+      <p class="desc">Sports event-management app plus a healthcare application for hospital/patient coordination.</p>
+      <ul class="bullets">
+        <li>Built schedules, communities and user-activity features; onboarding via Google, Apple and Facebook.</li>
+        <li>Reduced app crashes by 85% for a smoother experience.</li>
+        <li>Implemented AD/ADFS auth and a dynamic, server-driven UI across 80% of patient app screens.</li>
+      </ul>
+      <div class="stack"><span>Swift</span><span>AD/ADFS</span><span>Server-driven UI</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="wrap">
+    <span class="eyebrow">Career</span>
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <span class="version mono">v4.0.0</span>
+      <div>
+        <h3><span class="company">Techugo Pvt Ltd</span> — iOS Developer (Freelance Consultant)</h3>
+        <span class="period">Apr 2026 — Jul 2026</span>
+        <span class="proj-tag">Cal360: AI Calorie Counter</span>
+        <ul>
+          <li>Designed production-ready architecture with SwiftUI, MVVM and REST APIs.</li>
+          <li>Optimized the AI scan API by ~70% and built subscription/paywall flows.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <span class="version mono">v3.0.0</span>
+      <div>
+        <h3><span class="company">Quytech Pvt Ltd</span> — iOS Developer (Contractual + Full Time)</h3>
+        <span class="period">Oct 2025 — Mar 2026</span>
+        <span class="proj-tag">Open Master Games Abu Dhabi · RLDatix</span>
+        <ul>
+          <li>Built sports event-management and healthcare patient-coordination features.</li>
+          <li>Cut app crashes by 85%; implemented AD/ADFS auth and server-driven UI.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <span class="version mono">v2.0.0</span>
+      <div>
+        <h3><span class="company">Techugo Pvt Ltd</span> — iOS Developer (Full Time)</h3>
+        <span class="period">Sep 2023 — Jan 2025</span>
+        <span class="proj-tag">Storytime AI</span>
+        <ul>
+          <li>Led iOS development for a platform serving 6,000+ users; 98–100% crash-free sessions.</li>
+          <li>Integrated social auth, IAP, deep linking, and analytics.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <span class="version mono">v1.0.0</span>
+      <div>
+        <h3><span class="company">MobileCoderz Technologies</span> — iOS Developer</h3>
+        <span class="period">Jun 2021 — Feb 2023</span>
+        <span class="proj-tag">Remnant Tribe</span>
+        <ul>
+          <li>Built real-time chat with Socket.IO and Realm, plus accessibility-focused UI.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <div class="wrap">
+    <span class="eyebrow">Background</span>
+    <h2>Education</h2>
+    <div class="edu">
+      <h3>Bachelor of Technology, Computer Science &amp; Engineering</h3>
+      <span class="period">Aug 2015 — May 2019</span>
+    </div>
+    <p style="color:var(--slate); margin-top:6px;">Uttaranchal University, Dehradun</p>
+  </div>
+</section>
+
+<section id="contact" class="contact reveal">
+  <div class="wrap">
+    <span class="eyebrow">Get in touch</span>
+    <h2>Contact</h2>
+    <p>Open to iOS engineering roles and interesting products to build. New Delhi, India — happy to discuss remote or relocation.</p>
+    <div class="links">
+      <a href="mailto:yogendra.rawat1873@gmail.com">yogendra.rawat1873@gmail.com</a>
+      <a href="tel:+918218623114">+91 82186 23114</a>
+      <a href="https://linkedin.com/in/yogendra" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <a class="cta" href="mailto:yogendra.rawat1873@gmail.com">Say hello →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Built by hand. Last updated 2026.</p>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
